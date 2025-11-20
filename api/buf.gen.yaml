@@ -1,0 +1,20 @@
+version: v2
+managed:
+  enabled: true  # 自动管理 proto 选项（如 go_package，无需手动在 .proto 中写）
+  # override:
+  #   - file_option: go_package_prefix
+  #     value: github.com/noobone/go-clean-arch/helloworldbuf generate/gen  # 生成代码的 Go 包路径（替换为你的）
+plugins:
+  # 远程插件：无需本地安装 protoc-gen-go，Buf 自动下载
+  - remote: buf.build/protocolbuffers/go
+    out: gen  # 代码输出到 gen/ 目录
+    opt: paths=source_relative  # 按 .proto 文件路径生成代码（保持目录结构一致）
+  # 远程插件：生成 gRPC-Go 代码（如果需要 gRPC）
+  - remote: buf.build/grpc/go
+    out: gen
+    opt: paths=source_relative
+  # 本地插件：对应 protoc-gen-go-http 插件
+  - local: protoc-gen-go-http  
+    out: gen
+    opt:
+      - paths=source_relative  # 保持 proto 目录结构（关键，确保生成到 gen/helloworld/v1）

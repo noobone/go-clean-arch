@@ -1,0 +1,11 @@
+version: v2  # 固定版本（当前最新稳定版）
+modules:
+  - path: app  # 指定 .proto 文件所在目录（对应上面的 proto/ 文件夹）
+lint:
+  use:
+    - STANDARD  # 启用官方标准 Lint 规则（命名规范、语法最佳实践等）
+breaking:
+  use:
+    - FILE  # 启用「文件级」兼容性检测（避免不兼容变更）
+deps:  # 可选：添加第三方依赖（如 googleapis）
+  - buf.build/googleapis/googleapis

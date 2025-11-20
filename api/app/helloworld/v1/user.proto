@@ -1,0 +1,35 @@
+// api/user/v1/user.proto
+
+syntax = "proto3";
+
+package api.app.helloworld.v1;
+
+option go_package = "github.com/noobone/go-clean-arch/api/app/helloworld/v1;v1";
+import "google/api/annotations.proto";
+
+// 创建用户请求消息
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+  int64 age = 3;
+}
+
+// 创建用户响应消息
+message CreateUserResponse {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  int64 age = 4;
+  string msg = 5;
+}
+
+// 用户服务接口定义
+service UserService {
+  // 创建用户的RPC方法
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse) {
+    option (google.api.http) = {
+      post : "/helloworld/v1/user/create"
+      body : "*"
+    };
+  };
+}
